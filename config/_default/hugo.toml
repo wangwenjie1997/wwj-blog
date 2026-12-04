@@ -1,0 +1,15 @@
+baseURL = "https://example.com/"
+defaultContentLanguage = "zh"
+title = "Wwj Blog"
+
+enableRobotsTXT = true
+summaryLength = 0
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[taxonomies]
+  tag = "tags"
