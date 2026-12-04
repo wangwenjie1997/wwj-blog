@@ -1,0 +1,42 @@
+name: Deploy Hugo to Debian
+
+on:
+  push:
+    branches:
+      - main # 推送到 main 分支时自动触发
+  workflow_dispatch: # 允许在 GitHub Actions 页面手动点击触发
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3.3.0
+        with:
+          hugo-version: '0.171.0' # 建议改为与你本地一致的固定版本号
+          extended: true
+
+      - name: Build site with Hugo
+        run: hugo --minify
+
+      - name: Install SSH agent and load key
+        uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+      - name: Add server host key and sync public/ via rsync
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          ssh-keyscan -p "${{ secrets.DEPLOY_PORT }}" -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+
+          # ./public/ 末尾带斜杠表示同步 public 目录“内部文件”，避免生成多层嵌套的 public/public
+          rsync -avz --delete \
+            -e "ssh -p ${{ secrets.DEPLOY_PORT }}" \
+            ./public/ \
+            "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}/"
