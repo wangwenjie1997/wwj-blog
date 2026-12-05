@@ -128,38 +128,45 @@ jobs:
 `/etc/nginx/sites-available/wangwenjie.online.conf`
 
 ```conf
-# ---------- 80：ACME 直通 + 强制跳转 ----------
+# ---------- 80：ACME 直通 + 跳转 ----------
 server {
     listen 80;
     listen [::]:80;
     server_name wangwenjie.online www.wangwenjie.online;
 
-    location ^~ /.well-known/acme-challenge/ {   # 必须在跳转之前
+    location ^~ /.well-known/acme-challenge/ {
         root /var/www/html;
         default_type text/plain;
     }
-
     location / {
-        return 301 https://$host$request_uri;
+        return 301 https://wangwenjie.online$request_uri;
     }
 }
 
-# ---------- 443 ----------
+# ---------- 443：www → 裸域 ----------
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
-
-    server_name wangwenjie.online www.wangwenjie.online;
+    server_name www.wangwenjie.online;
 
     ssl_certificate     /etc/nginx/ssl/wangwenjie.online.crt;
     ssl_certificate_key /etc/nginx/ssl/wangwenjie.online.key;
 
-    # TLS 加固（显式写，别依赖版本默认值）
+    return 301 https://wangwenjie.online$request_uri;
+}
+
+# ---------- 443：主站 ----------
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name wangwenjie.online;
+
+    ssl_certificate     /etc/nginx/ssl/wangwenjie.online.crt;
+    ssl_certificate_key /etc/nginx/ssl/wangwenjie.online.key;
+
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers off;
     ssl_session_cache shared:SSL:10m;
-    ssl_session_timeout 1d;
-    ssl_session_tickets off;
 
     root /var/www/wwj-blog;
     index index.html;
