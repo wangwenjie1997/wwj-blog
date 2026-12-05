@@ -123,7 +123,28 @@ jobs:
 
 ## Nginx配置
 
+
+
+`/etc/nginx/sites-available/wangwenjie.online.conf`
+
 ```conf
+# ---------- 80：ACME 直通 + 强制跳转 ----------
+server {
+    listen 80;
+    listen [::]:80;
+    server_name wangwenjie.online www.wangwenjie.online;
+
+    location ^~ /.well-known/acme-challenge/ {   # 必须在跳转之前
+        root /var/www/html;
+        default_type text/plain;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# ---------- 443 ----------
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
@@ -148,23 +169,3 @@ server {
     }
 }
 ```
-
-
-
-```conf
-server {
-    listen 80;
-    listen [::]:80;
-    server_name wangwenjie.online www.wangwenjie.online;
-
-    location ^~ /.well-known/acme-challenge/ {   # 必须在跳转之前
-        root /var/www/html;
-        default_type text/plain;
-    }
-
-    location / {
-        return 301 https://$host$request_uri;
-    }
-}
-```
-
