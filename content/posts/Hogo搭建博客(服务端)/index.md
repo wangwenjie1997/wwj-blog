@@ -45,7 +45,7 @@ sudo adduser --disabled-password --gecos "" hugo
 sudo mkdir -p /home/hugo/.ssh
 # 写入公钥后，务必修正权限和所有者
 echo "ssh-rsa AAAA...你的公钥" | sudo tee /home/hugo/.ssh/authorized_keys > /dev/null
-sudo chown -R hugo:hugo /home/user1/.ssh
+sudo chown -R hugo:hugo /home/hugo/.ssh
 sudo chmod 700 /home/hugo/.ssh
 sudo chmod 600 /home/hugo/.ssh/authorized_keys
 ```
@@ -175,4 +175,8 @@ server {
         try_files $uri $uri/ =404;
     }
 }
+```
+
+```bash
+sudo ln -s /etc/nginx/sites-available/wangwenjie.com.conf /etc/nginx/sites-enabled/
 ```
