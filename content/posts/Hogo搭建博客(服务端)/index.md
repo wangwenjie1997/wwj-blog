@@ -145,8 +145,9 @@ server {
 
 # ---------- 443：www → 裸域 ----------
 server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
     server_name www.wangwenjie.com;
 
     ssl_certificate     /etc/nginx/ssl/wangwenjie.com.crt;
@@ -157,8 +158,9 @@ server {
 
 # ---------- 443：主站 ----------
 server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
     server_name wangwenjie.com;
 
     ssl_certificate     /etc/nginx/ssl/wangwenjie.com.crt;
