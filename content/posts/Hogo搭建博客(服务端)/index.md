@@ -125,21 +125,21 @@ jobs:
 
 
 
-`/etc/nginx/sites-available/wangwenjie.online.conf`
+`/etc/nginx/sites-available/wangwenjie.com.conf`
 
 ```conf
 # ---------- 80：ACME 直通 + 跳转 ----------
 server {
     listen 80;
     listen [::]:80;
-    server_name wangwenjie.online www.wangwenjie.online;
+    server_name wangwenjie.com www.wangwenjie.com;
 
     location ^~ /.well-known/acme-challenge/ {
         root /var/www/html;
         default_type text/plain;
     }
     location / {
-        return 301 https://wangwenjie.online$request_uri;
+        return 301 https://wangwenjie.com$request_uri;
     }
 }
 
@@ -147,22 +147,22 @@ server {
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
-    server_name www.wangwenjie.online;
+    server_name www.wangwenjie.com;
 
-    ssl_certificate     /etc/nginx/ssl/wangwenjie.online.crt;
-    ssl_certificate_key /etc/nginx/ssl/wangwenjie.online.key;
+    ssl_certificate     /etc/nginx/ssl/wangwenjie.com.crt;
+    ssl_certificate_key /etc/nginx/ssl/wangwenjie.com.key;
 
-    return 301 https://wangwenjie.online$request_uri;
+    return 301 https://wangwenjie.com$request_uri;
 }
 
 # ---------- 443：主站 ----------
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
-    server_name wangwenjie.online;
+    server_name wangwenjie.com;
 
-    ssl_certificate     /etc/nginx/ssl/wangwenjie.online.crt;
-    ssl_certificate_key /etc/nginx/ssl/wangwenjie.online.key;
+    ssl_certificate     /etc/nginx/ssl/wangwenjie.com.crt;
+    ssl_certificate_key /etc/nginx/ssl/wangwenjie.com.key;
 
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers off;
